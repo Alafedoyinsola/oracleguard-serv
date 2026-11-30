@@ -60,7 +60,7 @@ flowchart LR
 - **Resolution Trap Detection:** Flags high-risk wording that triggers oracle disputes before you enter a position.
 - **Quantitative Edge Scoring:** Computes net statistical edge with clear directionality ($+$/$-$).
 - **One-Click Presets:** Includes real-world test cases inspired by famous prediction market controversies.
-- **Stateless & Portable:** Zero database, zero bloat, instant deployment on Vercel or any container platform.
+- **Stateless & Portable:** No database. Deploys to Vercel or any Node.js host; set `SERV_API_KEY` as a server-side environment variable.
 
 ---
 
@@ -90,10 +90,16 @@ npm install
 ### 3. Configure Environment Variables
 Create `.env.local` in the project root:
 ```env
-SERV_API_KEY=your_openserv_api_key_here
-SERV_MODEL=gpt-5.4-mini
+SERV_API_KEY=            # your OpenServ API key; leave empty for simulated mode
+SERV_MODEL=gpt-5.4-mini  # optional, this is the default
 ```
-*(Note: If `SERV_API_KEY` is omitted or set to default, OracleGuard automatically runs in high-fidelity simulated test mode, allowing offline demonstration.)*
+
+| Variable | Required | Default | Purpose |
+|---|---|---|---|
+| `SERV_API_KEY` | No | none | OpenServ SERV Reasoning API key, used server-side only |
+| `SERV_MODEL` | No | `gpt-5.4-mini` | Model name sent to `https://inference-api.openserv.ai/v1` |
+
+**Simulated mode:** if `SERV_API_KEY` is empty or unset, `/api/audit` returns a deterministic simulated audit, so the app works offline with no key. Don't copy the placeholder value from `.env.example` unchanged: anything other than an empty value is sent to OpenServ as a real key.
 
 ### 4. Run Development Server
 ```bash
